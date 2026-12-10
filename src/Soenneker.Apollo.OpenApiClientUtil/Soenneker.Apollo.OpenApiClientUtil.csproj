@@ -47,7 +47,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.66" />
-        <PackageReference Include="Soenneker.Apollo.HttpClients" Version="11.0.137" />
-        <PackageReference Include="Soenneker.Apollo.OpenApiClient" Version="11.0.74" />
+        <PackageReference Include="Soenneker.Apollo.HttpClients" Version="11.0.138" />
+        <PackageReference Include="Soenneker.Apollo.OpenApiClient" Version="11.0.75" />
     </ItemGroup>
 </Project>

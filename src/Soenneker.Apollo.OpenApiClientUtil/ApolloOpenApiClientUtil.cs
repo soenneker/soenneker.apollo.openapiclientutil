@@ -21,13 +21,14 @@ public sealed class ApolloOpenApiClientUtil : IApolloOpenApiClientUtil
 
     public ApolloOpenApiClientUtil(IApolloOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<ApolloOpenApiClient>(async token =>
+        _client = new AsyncSingleton<ApolloOpenApiClient>((httpClientUtil, configuration), static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var (clientProvider, config) = ((IApolloOpenApiHttpClient, IConfiguration))state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var apiKey = configuration.GetStringStrict("Apollo:ApiKey");
-            string authHeaderName = configuration["Apollo:AuthHeaderName"] ?? "x-api-key";
-            string authHeaderValueTemplate = configuration["Apollo:AuthHeaderValueTemplate"] ?? "{token}";
+            var apiKey = config.GetStringStrict("Apollo:ApiKey");
+            string authHeaderName = config["Apollo:AuthHeaderName"] ?? "x-api-key";
+            string authHeaderValueTemplate = config["Apollo:AuthHeaderValueTemplate"] ?? "{token}";
             string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),

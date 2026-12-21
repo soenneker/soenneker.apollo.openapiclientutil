@@ -28,8 +28,8 @@ public sealed class ApolloOpenApiClientUtil : IApolloOpenApiClientUtil
 
             var apiKey = config.GetStringStrict("Apollo:ApiKey");
             string authHeaderName = config["Apollo:AuthHeaderName"] ?? "x-api-key";
-            string authHeaderValueTemplate = config["Apollo:AuthHeaderValueTemplate"] ?? "{token}";
-            string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
+            string? template = config["Apollo:AuthHeaderValueTemplate"];
+            string authHeaderValue = template is null ? apiKey : template.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),
                 httpClient: httpClient);
